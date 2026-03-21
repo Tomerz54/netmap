@@ -8,6 +8,9 @@ import json
 import os
 from datetime import datetime
 
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse
+
 app = FastAPI()
 
 app.add_middleware(
@@ -18,6 +21,15 @@ app.add_middleware(
 )
 
 init_db()
+
+if os.path.exists("static"):
+    app.mount("/assets", StaticFiles(directory="static/assets"), name="assets")
+    app.mount("/icons", StaticFiles(directory="static/icons"), name="icons")
+
+@app.get("/")
+def serve_frontend():
+    return FileResponse("static/index.html")
+
 
 CACHE_FILE = "scan_cache.json"
 

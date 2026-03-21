@@ -2,14 +2,32 @@
 backend/venv/
 backend/__pycache__/
 backend/*.pyc
-backend/netmap.db
+backend/*.db
 backend/scan_cache.json
 backend/device_names.json
+backend/build/
+backend/dist/
 
 # Node
 frontend/node_modules/
 frontend/dist/
 
+# Python cache
+**/__pycache__/
+**/*.pyc
+**/*.pyo
+
 # OS
 .DS_Store
 Thumbs.db
+
+# Secrets
+*.env
+
+# Built frontend
+backend/static/
+
+# Docker
+docker-compose.yml
+backend/Dockerfile
+frontend/Dockerfile

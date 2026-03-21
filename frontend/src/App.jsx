@@ -31,6 +31,8 @@ const TYPE_ICONS = {
   unknown: '/icons/unknown.png',
 }
 
+const API = ''
+
 function timeAgo(isoString) {
   const diff = Math.floor((Date.now() - new Date(isoString)) / 1000)
   if (diff < 60) return `${diff}s ago`
@@ -62,11 +64,11 @@ export default function App() {
   }, [])
 
   useEffect(() => {
-    axios.get('http://localhost:8000/api/names')
+    axios.get(`${API}/api/names`)
       .then(res => setCustomNames(res.data))
       .catch(() => {})
 
-    axios.get('http://localhost:8000/api/cache')
+    axios.get(`${API}/api/cache`)
       .then(res => {
         if (!res.data.empty) {
           setDevices(res.data.devices)
@@ -84,7 +86,7 @@ export default function App() {
     setFromCache(false)
     setNewDevices([])
     try {
-      const res = await axios.get('http://localhost:8000/api/scan')
+      const res = await axios.get(`${API}/api/scan`)
       setDevices(res.data.devices)
       setSubnet(res.data.subnet)
       setScannedAt(res.data.scanned_at)
@@ -98,14 +100,14 @@ export default function App() {
   }
 
   const loadHistory = async () => {
-    const res = await axios.get('http://localhost:8000/api/devices/history')
+    const res = await axios.get(`${API}/api/devices/history`)
     setHistory(res.data)
     setShowHistory(true)
   }
 
   const saveName = async () => {
     if (!editing) return
-    await axios.post('http://localhost:8000/api/names', {
+    await axios.post(`${API}/api/names`, {
       mac: editing.mac,
       name: editValue
     })
@@ -115,7 +117,7 @@ export default function App() {
   }
 
   const deleteName = async (mac) => {
-    await axios.delete(`http://localhost:8000/api/names/${mac}`)
+    await axios.delete(`${API}/api/names/${mac}`)
     setCustomNames(prev => {
       const updated = { ...prev }
       delete updated[mac]
