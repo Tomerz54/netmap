@@ -22,8 +22,8 @@ echo Setting up backend...
 cd backend
 python -m venv venv
 call venv\Scripts\activate.bat
+pip install greenlet --only-binary :all:
 pip install -r requirements.txt
-
 echo.
 echo ========================================
 echo      Installation Complete!
